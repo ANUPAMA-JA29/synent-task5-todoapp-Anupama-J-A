@@ -23,6 +23,26 @@ const progressBar = document.getElementById("progressBar");
 const searchInput = document.getElementById("searchInput");
 const sortSelect = document.getElementById("sortSelect");
 const clearCompletedBtn = document.getElementById("clearCompletedBtn");
+const toastContainer = document.getElementById("toastContainer");
+
+// Display a toast notification
+function showToast(message) {
+    const toast = document.createElement("div");
+
+    toast.className = "toast";
+    toast.textContent = message;
+
+    toastContainer.appendChild(toast);
+
+    setTimeout(function () {
+        toast.classList.add("hide");
+
+        setTimeout(function () {
+            toast.remove();
+        }, 300);
+
+    }, 2500);
+}
 // ==========================================
 // 2. LOAD SAVED TASKS
 // ==========================================
@@ -133,6 +153,7 @@ taskForm.addEventListener("submit", function (event) {
     // Save and display
     saveTasks();
     displayTasks();
+    showToast("Task added successfully!");
 
     // Clear form
     taskForm.reset();
@@ -295,6 +316,7 @@ if (isOverdue) {
 
             saveTasks();
             displayTasks();
+            showToast(task.completed ? "Task completed!" : "Task marked as active.");
 
         });
 
@@ -319,6 +341,7 @@ if (isOverdue) {
 
                 saveTasks();
                 displayTasks();
+                showToast("Task deleted successfully!");
 
             }
 
@@ -388,6 +411,7 @@ editButton.addEventListener("click", function () {
 
         saveTasks();
         displayTasks();
+        showToast("Task updated successfully!");
     });
 
     // Cancel editing
@@ -425,6 +449,7 @@ clearCompletedBtn.addEventListener("click", function () {
 
         saveTasks();
         displayTasks();
+        showToast("Completed tasks cleared!");
     }
 });
 // ==========================================

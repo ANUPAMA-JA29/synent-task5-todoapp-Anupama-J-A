@@ -24,7 +24,8 @@ const searchInput = document.getElementById("searchInput");
 const sortSelect = document.getElementById("sortSelect");
 const clearCompletedBtn = document.getElementById("clearCompletedBtn");
 const toastContainer = document.getElementById("toastContainer");
-
+const emptyTitle = document.getElementById("emptyTitle");
+const emptyMessage = document.getElementById("emptyMessage");
 // Display a toast notification
 function showToast(message) {
     const toast = document.createElement("div");
@@ -227,9 +228,34 @@ else if (sortValue === "date") {
     });
 }
 
-    // Show empty state when there are no tasks
 if (filteredTasks.length === 0) {
+
     emptyState.classList.remove("hidden");
+
+    if (searchInput.value.trim() !== "") {
+        emptyTitle.textContent = "No matching tasks.";
+        emptyMessage.textContent =
+            "Try a different search term.";
+    }
+
+    else if (currentFilter === "active") {
+        emptyTitle.textContent = "You're all caught up!";
+        emptyMessage.textContent =
+            "There are no pending tasks right now.";
+    }
+
+    else if (currentFilter === "completed") {
+        emptyTitle.textContent = "Nothing completed yet.";
+        emptyMessage.textContent =
+            "Your completed tasks will appear here.";
+    }
+
+    else {
+        emptyTitle.textContent = "Nothing on your list just yet.";
+        emptyMessage.textContent =
+            "Add your first task and give yourself a place to start.";
+    }
+
     return;
 }
 

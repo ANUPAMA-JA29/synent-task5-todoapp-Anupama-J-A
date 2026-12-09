@@ -1358,3 +1358,113 @@ select:focus-visible {
         transition: none;
     }
 }
+/* Task entrance animation */
+.task-item {
+    animation: taskAppear 0.3s ease both;
+}
+
+@keyframes taskAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Subtle task hover effect */
+.task-item {
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.task-item:hover {
+    transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+    .task-item {
+        animation: none;
+        transition: none;
+    }
+}
+/* Tablet and mobile layout */
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 70px;
+        padding: 20px 10px;
+    }
+
+    .sidebar .logo span,
+    .sidebar .nav-link span {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 70px;
+        padding: 24px 18px;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .task-controls {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .task-item {
+        padding: 14px;
+    }
+}
+
+/* Small mobile screens */
+@media (max-width: 480px) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 18px 14px;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .task-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .task-controls input,
+    .task-controls select,
+    .task-controls button {
+        width: 100%;
+    }
+
+    .task-item {
+        gap: 10px;
+    }
+
+    .toast-container {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+    }
+}
+/* Accessible keyboard focus */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #879b87;
+    outline-offset: 3px;
+}

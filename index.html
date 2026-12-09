@@ -1,180 +1,347 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaskFlow | Stay Organized</title>
+
+    <meta name="description" content="TaskFlow - A calm and simple space to organize your daily tasks.">
+
+    <title>TaskFlow — Your Day, Your Pace</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <div class="app-container">
 
         <!-- Sidebar -->
         <aside class="sidebar">
+
             <div class="logo">
-                <span class="logo-icon">✓</span>
-                <h2>TaskFlow</h2>
+                <span class="logo-icon">t.</span>
+                <span>taskflow</span>
             </div>
 
-            <p class="sidebar-label">MENU</p>
+            <div class="sidebar-content">
 
-            <nav class="sidebar-nav">
-                <a href="#" class="nav-link active" data-filter="all">
-                    <span>▦</span> All Tasks
-                </a>
-                <a href="#" class="nav-link" data-filter="active">
-                    <span>◷</span> Active
-                </a>
-                <a href="#" class="nav-link" data-filter="completed">
-                    <span>✓</span> Completed
-                </a>
-            </nav>
+                <p class="sidebar-label">WORKSPACE</p>
 
-            <div class="sidebar-bottom">
-                <p>Small steps every day lead to big results.</p>
+                <nav class="sidebar-nav">
+
+                    <a href="#tasks" class="nav-link active" data-filter="all">
+                        <span class="nav-icon">▦</span>
+                        <span>All tasks</span>
+                    </a>
+
+                    <a href="#tasks" class="nav-link" data-filter="active">
+                        <span class="nav-icon">◷</span>
+                        <span>In progress</span>
+                    </a>
+
+                    <a href="#tasks" class="nav-link" data-filter="completed">
+                        <span class="nav-icon">✓</span>
+                        <span>Completed</span>
+                    </a>
+
+                </nav>
+
+                <div class="sidebar-note">
+                    <span class="note-icon">✳</span>
+                    <p>Take things one step at a time. You're doing just fine.</p>
+                </div>
+
             </div>
+
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                A little progress every day.
+            </div>
+
         </aside>
+
 
         <!-- Main Content -->
         <main class="main-content">
 
-            <!-- Header -->
+            <!-- Top Header -->
             <header class="top-header">
-                <div>
-                    <p class="greeting">YOUR PERSONAL WORKSPACE</p>
-                    <h1>My Tasks</h1>
+
+                <div class="header-text">
+                    <p class="eyebrow">YOUR PERSONAL SPACE</p>
+
+                    <h1>Make room for what matters.</h1>
+
                     <p class="header-subtitle">
-                        Stay focused, stay productive.
+                        A little organization can make a big difference.
                     </p>
                 </div>
 
-                <div class="date-display" id="currentDate"></div>
+                <div class="date-display">
+                    <span class="date-icon">◷</span>
+                    <span id="currentDate">Your day</span>
+                </div>
+
             </header>
 
-            <!-- Progress Section -->
-            <section class="progress-section">
-                <div class="progress-info">
+
+            <!-- Welcome / Progress -->
+            <section class="welcome-section">
+
+                <div class="welcome-content">
+
                     <div>
-                        <h3>Daily Progress</h3>
-                        <p>Keep moving forward!</p>
+                        <p class="section-eyebrow">A FRESH START</p>
+
+                        <h2>One thing at a time.</h2>
+
+                        <p>
+                            You don't have to do it all today.
+                            Just begin with what matters.
+                        </p>
                     </div>
-                    <span id="progressPercentage">0%</span>
+
+                    <div class="progress-summary">
+
+                        <div class="progress-heading">
+                            <span>Today's progress</span>
+                            <strong id="progressPercentage">0%</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-bar" id="progressBar"></div>
+                        </div>
+
+                        <div class="progress-footer">
+                            <span id="completedCount">0 completed</span>
+                            <span id="totalCount">0 tasks</span>
+                        </div>
+
+                    </div>
+
                 </div>
 
-                <div class="progress-track">
-                    <div class="progress-bar" id="progressBar"></div>
+                <div class="welcome-decoration" aria-hidden="true">
+                    <span class="decoration-circle circle-one"></span>
+                    <span class="decoration-circle circle-two"></span>
+                    <span class="decoration-leaf">✳</span>
                 </div>
 
-                <div class="progress-count">
-                    <span id="completedCount">0 completed</span>
-                    <span id="totalCount">0 total tasks</span>
-                </div>
             </section>
 
-            <!-- Task Statistics -->
+
+            <!-- Statistics -->
             <section class="stats-section">
-                <div class="stat-card">
-                    <span class="stat-icon blue">▦</span>
-                    <div>
-                        <p>Total Tasks</p>
-                        <h2 id="totalTasks">0</h2>
-                    </div>
-                </div>
 
-                <div class="stat-card">
-                    <span class="stat-icon orange">◷</span>
-                    <div>
-                        <p>Pending</p>
-                        <h2 id="pendingTasks">0</h2>
+                <article class="stat-card">
+                    <div class="stat-heading">
+                        <span class="stat-label">All tasks</span>
+                        <span class="stat-symbol blue">▦</span>
                     </div>
-                </div>
 
-                <div class="stat-card">
-                    <span class="stat-icon green">✓</span>
-                    <div>
-                        <p>Completed</p>
-                        <h2 id="completedTasks">0</h2>
+                    <h3 id="totalTasks">0</h3>
+                    <p>Everything on your list</p>
+                </article>
+
+
+                <article class="stat-card">
+                    <div class="stat-heading">
+                        <span class="stat-label">In progress</span>
+                        <span class="stat-symbol orange">◷</span>
                     </div>
-                </div>
+
+                    <h3 id="pendingTasks">0</h3>
+                    <p>Things still to do</p>
+                </article>
+
+
+                <article class="stat-card">
+                    <div class="stat-heading">
+                        <span class="stat-label">Completed</span>
+                        <span class="stat-symbol green">✓</span>
+                    </div>
+
+                    <h3 id="completedTasks">0</h3>
+                    <p>Little wins along the way</p>
+                </article>
+
             </section>
 
-            <!-- Add Task Section -->
+
+            <!-- Add Task -->
             <section class="task-form-section">
+
                 <div class="section-heading">
-                    <h2>Add a New Task</h2>
-                    <p>What's on your mind today?</p>
+                    <div>
+                        <p class="section-eyebrow">MAKE IT HAPPEN</p>
+                        <h2>Add something to your list.</h2>
+                    </div>
                 </div>
 
                 <form id="taskForm">
-                    <div class="form-group">
-                        <label for="taskInput">Task name</label>
+
+                    <div class="form-group task-name-group">
+
+                        <label for="taskInput">What needs to get done?</label>
+
                         <input
                             type="text"
                             id="taskInput"
-                            placeholder="Enter your task..."
+                            placeholder="Write down your next task..."
+                            maxlength="100"
                             required
                         >
+
                     </div>
+
 
                     <div class="form-row">
-                        <div class="form-group">
-                            <label for="taskPriority">Priority</label>
-                            <select id="taskPriority">
-                                <option value="low">Low</option>
-                                <option value="medium" selected>Medium</option>
-                                <option value="high">High</option>
-                            </select>
-                        </div>
 
                         <div class="form-group">
-                            <label for="taskDate">Due date</label>
-                            <input type="date" id="taskDate">
+
+                            <label for="taskPriority">Priority</label>
+
+                            <select id="taskPriority">
+
+                                <option value="low">Low priority</option>
+                                <option value="medium" selected>Medium priority</option>
+                                <option value="high">High priority</option>
+
+                            </select>
+
                         </div>
+
+
+                        <div class="form-group">
+
+                            <label for="taskDate">Due date</label>
+
+                            <input
+                                type="date"
+                                id="taskDate"
+                            >
+
+                        </div>
+
                     </div>
 
-                    <button type="submit" id="submitButton">
-                        + Add Task
-                    </button>
+
+                    <div class="form-actions">
+
+                        <p>Start small. You've got this.</p>
+
+                        <button type="submit" id="submitButton">
+                            <span>+</span> Add task
+                        </button>
+
+                    </div>
+
                 </form>
+
             </section>
 
+
             <!-- Task List -->
-            <section class="tasks-section">
+            <section class="tasks-section" id="tasks">
+
                 <div class="tasks-heading">
+
                     <div>
-                        <h2>Task List</h2>
-                        <p>Manage your daily activities</p>
+                        <p class="section-eyebrow">YOUR TO-DO LIST</p>
+                        <h2>What’s on your mind?</h2>
+                        <p class="tasks-subtitle">
+                            Keep track of the things that matter.
+                        </p>
                     </div>
 
                     <div class="task-filters">
+
                         <button class="filter-btn active" data-filter="all">
                             All
                         </button>
+
                         <button class="filter-btn" data-filter="active">
                             Active
                         </button>
+
                         <button class="filter-btn" data-filter="completed">
                             Completed
                         </button>
+
                     </div>
+
                 </div>
 
+
+                <!-- Search and Sorting -->
+                <div class="task-tools">
+
+                    <div class="search-box">
+                        <span>⌕</span>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Find a task..."
+                        >
+                    </div>
+
+                    <select id="sortSelect" aria-label="Sort tasks">
+                        <option value="newest">Recently added</option>
+                        <option value="priority">Priority</option>
+                        <option value="date">Due date</option>
+                    </select>
+
+                </div>
+
+
+                <!-- Dynamic Tasks -->
                 <div id="taskList" class="task-list">
-                    <!-- Tasks will be added dynamically using JavaScript -->
+
+                    <!-- JavaScript will render task cards here -->
+
                 </div>
 
+
+                <!-- Empty State -->
                 <div id="emptyState" class="empty-state">
-                    <span>✦</span>
-                    <h3>No tasks yet</h3>
-                    <p>Add your first task and get things moving!</p>
+
+                    <div class="empty-icon">✳</div>
+
+                    <h3>Nothing on your list just yet.</h3>
+
+                    <p>
+                        Add your first task and give yourself
+                        a place to start.
+                    </p>
+
                 </div>
+
             </section>
 
+
+            <!-- Footer -->
+            <footer class="main-footer">
+
+                <p>Made for slower mornings and more meaningful days.</p>
+
+                <span>taskflow © 2026</span>
+
+            </footer>
+
         </main>
+
     </div>
 
+
+    <!-- Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+
     <script src="script.js"></script>
+
 </body>
+
 </html>

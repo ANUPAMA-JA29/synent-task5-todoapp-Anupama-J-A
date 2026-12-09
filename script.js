@@ -10,8 +10,18 @@ const taskDate = document.getElementById("taskDate");
 const taskTime = document.getElementById("taskTime");
 const taskList = document.getElementById("taskList");
 const emptyState = document.getElementById("emptyState");
+// Dashboard elements
+const totalTasks = document.getElementById("totalTasks");
+const pendingTasks = document.getElementById("pendingTasks");
+const completedTasks = document.getElementById("completedTasks");
 
+const completedCount = document.getElementById("completedCount");
+const totalCount = document.getElementById("totalCount");
 
+const progressPercentage = document.getElementById("progressPercentage");
+const progressBar = document.getElementById("progressBar");
+const searchInput = document.getElementById("searchInput");
+const sortSelect = document.getElementById("sortSelect");
 // ==========================================
 // 2. LOAD SAVED TASKS
 // ==========================================
@@ -26,8 +36,71 @@ let tasks = JSON.parse(localStorage.getItem("taskflowTasks")) || [];
 function saveTasks() {
     localStorage.setItem("taskflowTasks", JSON.stringify(tasks));
 }
+// Update dashboard statistics
+function updateStats() {
 
+    const total = tasks.length;
 
+    const completed = tasks.filter(function (task) {
+        return task.completed;
+    }).length;
+
+    const pending = total - completed;
+
+    // Calculate progress percentage
+    const percentage = total === 0
+        ? 0
+        : Math.round((completed / total) * 100);
+
+    // Update statistics
+    totalTasks.textContent = total;
+    pendingTasks.textContent = pending;
+    completedTasks.textContent = completed;
+
+    // Update progress section
+    completedCount.textContent = completed;
+    totalCount.textContent = total;
+
+    progressPercentage.textContent = percentage + "%";
+    progressBar.style.width = percentage + "%";
+}
+// Current selected filter
+let currentFilter = "all";
+
+// Filter navigation and buttons
+const filterButtons = document.querySelectorAll(
+    ".nav-link, .filter-btn"
+);
+
+// Handle filter clicks
+filterButtons.forEach(function (button) {
+
+    button.addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        currentFilter = button.dataset.filter;
+
+        // Update active button appearance
+        filterButtons.forEach(function (item) {
+            item.classList.toggle(
+                "active",
+                item.dataset.filter === currentFilter
+            );
+        });
+
+        displayTasks();
+    });
+
+});
+// Search tasks by title
+searchInput.addEventListener("input", function () {
+    displayTasks();
+});
+// Sort tasks when selection changes
+sortSelect.addEventListener("change", function () {
+    displayTasks();
+});
 // ==========================================
 // 4. ADD A NEW TASK
 // ==========================================
@@ -74,17 +147,73 @@ function displayTasks() {
 
     // Clear previous task elements
     taskList.innerHTML = "";
+    // Update dashboard statistics
+updateStats();
 
+// Filter tasks based on selection
+let filteredTasks = tasks;
+
+if (currentFilter === "active") {
+    filteredTasks = tasks.filter(function (task) {
+        return !task.completed;
+    });
+}
+
+else if (currentFilter === "completed") {
+    filteredTasks = tasks.filter(function (task) {
+        return task.completed;
+    });
+}
+// Search tasks
+const searchText = searchInput.value.toLowerCase().trim();
+
+filteredTasks = filteredTasks.filter(function (task) {
+    return task.title.toLowerCase().includes(searchText);
+});
+// Sort tasks
+const sortValue = sortSelect.value;
+
+if (sortValue === "newest") {
+    filteredTasks.sort(function (a, b) {
+        return b.id - a.id;
+    });
+}
+
+else if (sortValue === "priority") {
+    const priorityOrder = {
+        High: 1,
+        Medium: 2,
+        Low: 3
+    };
+
+    filteredTasks.sort(function (a, b) {
+        return priorityOrder[a.priority] - priorityOrder[b.priority];
+    });
+}
+
+else if (sortValue === "date") {
+    filteredTasks.sort(function (a, b) {
+        const dateA = a.dueDate
+            ? new Date(a.dueDate + "T" + (a.dueTime || "23:59"))
+            : new Date("9999-12-31");
+
+        const dateB = b.dueDate
+            ? new Date(b.dueDate + "T" + (b.dueTime || "23:59"))
+            : new Date("9999-12-31");
+
+        return dateA - dateB;
+    });
+}
     // Show empty state when there are no tasks
-    if (tasks.length === 0) {
-        emptyState.classList.remove("hidden");
-        return;
-    }
+if (filteredTasks.length === 0) {
+    emptyState.classList.remove("hidden");
+    return;
+}
 
     emptyState.classList.add("hidden");
 
     // Display each task
-    tasks.forEach(function (task) {
+    filteredTasks.forEach(function (task) {
 
         const taskElement = document.createElement("div");
 

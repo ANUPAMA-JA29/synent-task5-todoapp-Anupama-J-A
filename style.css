@@ -1196,3 +1196,82 @@ select:focus-visible {
     }
 
 }
+/* Task completion */
+.task-checkbox {
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    font-family: inherit;
+}
+
+/* Completed task appearance */
+.task-item.completed .task-title {
+    text-decoration: line-through;
+    opacity: 0.55;
+}
+
+/* Delete button */
+.delete-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: var(--transition);
+}
+
+.delete-btn:hover {
+    background: #FBEDEA;
+    color: var(--red);
+}
+/* Inline task editing */
+
+.edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.edit-form input,
+.edit-form select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    outline: none;
+}
+
+.edit-form input:focus,
+.edit-form select:focus {
+    border-color: var(--primary);
+}
+
+.edit-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.edit-actions button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font: inherit;
+}
+
+.save-edit-btn {
+    background: var(--primary);
+    color: white;
+}
+
+.cancel-edit-btn {
+    background: var(--surface-soft);
+    color: var(--text);
+}

@@ -22,6 +22,7 @@ const progressPercentage = document.getElementById("progressPercentage");
 const progressBar = document.getElementById("progressBar");
 const searchInput = document.getElementById("searchInput");
 const sortSelect = document.getElementById("sortSelect");
+const clearCompletedBtn = document.getElementById("clearCompletedBtn");
 // ==========================================
 // 2. LOAD SAVED TASKS
 // ==========================================
@@ -204,6 +205,7 @@ else if (sortValue === "date") {
         return dateA - dateB;
     });
 }
+
     // Show empty state when there are no tasks
 if (filteredTasks.length === 0) {
     emptyState.classList.remove("hidden");
@@ -221,6 +223,18 @@ if (filteredTasks.length === 0) {
         taskElement.className = task.completed
             ? "task-item completed"
             : "task-item";
+        // Check whether the task is overdue
+const dueDateTime = task.dueDate
+    ? new Date(task.dueDate + "T" + (task.dueTime || "23:59"))
+    : null;
+
+const isOverdue = dueDateTime &&
+    dueDateTime < new Date() &&
+    !task.completed;
+
+if (isOverdue) {
+    taskElement.classList.add("overdue");
+}
 
         // Create task card
         taskElement.innerHTML = `
@@ -248,6 +262,7 @@ if (filteredTasks.length === 0) {
                     ${task.dueTime
                         ? `<span>At: ${escapeHTML(task.dueTime)}</span>`
                         : ""}
+                    ${isOverdue ? '<span class="overdue-label">Overdue</span>' : ""}
 
                 </div>
             </div>
@@ -390,7 +405,28 @@ editButton.addEventListener("click", function () {
 
 }
 
+// Clear all completed tasks
+clearCompletedBtn.addEventListener("click", function () {
+    const completedTasksExist = tasks.some(function (task) {
+        return task.completed;
+    });
 
+    if (!completedTasksExist) {
+        alert("There are no completed tasks to clear.");
+        return;
+    }
+
+    const confirmClear = confirm("Are you sure you want to clear all completed tasks?");
+
+    if (confirmClear) {
+        tasks = tasks.filter(function (task) {
+            return !task.completed;
+        });
+
+        saveTasks();
+        displayTasks();
+    }
+});
 // ==========================================
 // 8. SAFELY DISPLAY USER-ENTERED TEXT
 // ==========================================
